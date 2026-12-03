@@ -1,0 +1,15 @@
+name: Check HTML
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  html:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every page has a title
+        run: |
+          for f in *.html; do grep -q '<title>' "$f" || { echo "$f has no title"; exit 1; }; done
